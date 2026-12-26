@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ملوكتي</title>
+<meta name="claude:search" content="مفكرة دورة شهرية بالعربي: تسجيل المواعيد والأعراض، توقع تقريبي للميعاد الجاي، نتيجة شهرية ورسايل لطيفة. تصميم وردي غامق للموبايل.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbeef3;--card:#fff;--ink:#3b1030;--soft:#83597a;--main:#a8225f;--pale:#f6d3e2;--next:#7b5cc4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#230a1d;--card:#37132f;--ink:#fbe6f0;--soft:#cda3c0;--main:#e4619a;--pale:#5a2148;--next:#a88bec}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#230a1d;--card:#37132f;--ink:#fbe6f0;--soft:#cda3c0;--main:#e4619a;--pale:#5a2148;--next:#a88bec}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Baloo Bhaijaan 2',Tahoma,sans-serif}
+main{max-width:430px;margin:auto;padding:16px 16px 90px}
+h1,h2{margin:8px 0;line-height:1.4}h2{font-size:1.15rem}
+.box{background:var(--card);border-radius:22px;padding:16px;margin:12px 0}
+.ring{width:230px;height:230px;margin:16px auto;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(var(--card) 63%,transparent 64%),conic-gradient(var(--main) var(--p),var(--pale) 0)}
+.ring b{font-size:3.6rem;line-height:1.1}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--pale);border-radius:14px;padding:8px 12px;width:100%}
+button{cursor:pointer}.go{background:var(--main);border-color:var(--main);color:var(--card);font-weight:800}
+label{display:block;margin:10px 0 4px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{width:auto}.on{background:var(--pale);border-color:var(--main)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal span{border-radius:10px;padding:5px 0}.cal .p{background:var(--main);color:var(--card)}.cal .n{border:2px dashed var(--next)}.cal .t{outline:2px solid var(--ink)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:4px;background:var(--card);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{border:0;padding:8px 2px}small{color:var(--soft)}
+.ring{box-shadow:0 0 45px var(--pale)}.go{box-shadow:0 6px 18px var(--pale)}
+.br{width:110px;height:110px;margin:20px auto;border-radius:50%;background:var(--main);animation:br 10s ease-in-out infinite}@keyframes br{0%,100%{transform:scale(.5)}40%,60%{transform:scale(1.15)}}
+.fly{position:fixed;bottom:80px;font-size:1.8rem;pointer-events:none;animation:fly 2s forwards}@keyframes fly{to{transform:translateY(-70vh);opacity:0}}
+.bar{background:var(--main);color:var(--card);border-radius:8px;margin:5px 0;padding:0 8px;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.br,.fly{animation:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const KEY='mofakrety',DAY=864e5;
+let S={starts:[],len:5,usual:28,name:'',reg:'',cond:[],logs:{},pin:''},tab='home',month=0,open=false,msg='';
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){msg='الموبايل مش راضي يحفظ البيانات';return false}}
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const num=s=>Date.parse(s+'T00:00Z')/DAY, str=n=>new Date(n*DAY).toISOString().slice(0,10);
+const today=()=>num(iso(new Date()));
+const nice=n=>new Date(n*DAY).toLocaleDateString('ar-EG',{day:'numeric',month:'long',timeZone:'UTC'});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const $=id=>document.getElementById(id);
+function predict(){
+ const a=S.starts.map(num).sort((x,y)=>x-y);
+ const all=a.slice(1).map((v,i)=>v-a[i]).filter(g=>g>=15&&g<=90).slice(-6);
+ const g=all.length?[...all].sort((x,y)=>x-y):[S.usual];
+ const m=Math.floor(g.length/2),c=all.length?Math.round(all.reduce((s,x,i)=>s+x*(i+1),0)/all.reduce((s,x,i)=>s+i+1,0)):S.usual;
+ let w=all.length>1?Math.max(2,Math.ceil((g[g.length-1]-g[0])/2)):4;
+ if(S.reg==='no'||S.cond.length)w=Math.max(w,5);
+ const last=a[a.length-1];
+ return{c,w,last,next:last+c,n:all.length,odd:all.some(x=>x<21||x>35)};
+}
+const TIPS=['كيس مية دافية على البطن بيريح المغص.','اشربي مية كفاية ونامي كويس.','مشي خفيف ممكن يقلل الوجع.','كلي أكل فيه حديد زي العدس والسبانخ.'];
+const LOVE=['صباح الفل يا ملوكتي، حتى وأنا بعيد إنتي أول حاجة في بالي ❤️','ملوكتي، كلي كويس ومتهمليش نفسك، عشان إنتي غالية عليا أوي.','كل يوم بيعدي بيقربني منك، استنيني بضحكتك الحلوة.','لو يومك تقيل افتكري إن فيه حد بيحبك وفخور بيكي.','وحشني صوتك ورغيك وكل تفاصيلك يا ملوكتي.','خلي بالك من قلبك، أصل قلبي عنده.','مهما المسافة طالت، مكانك عندي محفوظ.'];
+function home(){
+ const p=predict(),t=today(),left=p.next-t,day=t-p.last+1,during=day>=1&&day<=S.len;
+ const conf=p.n>=3&&p.w<=3?'كويسة':p.n>=2&&p.w<=5?'متوسطة':'لسه ضعيفة، سجلي كل شهر';
+ return `<h1>أهلاً يا ${esc(S.name||'ملوكتي')}</h1>
+ <div class="ring" style="--p:${Math.min(100,Math.max(0,day/p.c*100))}%"><div>${during?`<small>إنتي في يوم</small><br><b>${day}</b>`:left>0?`<small>فاضل حوالي</small><br><b>${left}</b><br>يوم`:`<small>متأخرة عن المتوقع</small><br><b>${-left}</b><br>يوم`}</div></div>
+ <div class="box"><h2>المتوقع: ${nice(p.next)}</h2>غالباً بين ${nice(p.next-p.w)} و${nice(p.next+p.w)}<br><small>ثقة التوقع: ${conf}. ده تقدير ومش وسيلة لمنع الحمل.</small></div>
+ ${p.odd||S.len>7||left<-7?'<div class="box">فيه حاجة في المواعيد تستاهل تراجعي دكتورة نسا (دورة أقل من 21 أو أكتر من 35 يوم، أو تأخير أكتر من أسبوع، أو نزول أكتر من 7 أيام).</div>':''}
+ <button class="go" data-a="start">البريود بدأت النهارده</button>
+ <div class="box">💡 ${TIPS[t%TIPS.length]}</div><div class="box">💌 ${LOVE[t%LOVE.length]}</div>`;
+}
+function cal(){
+ const now=new Date(),d=new Date(Date.UTC(now.getFullYear(),now.getMonth()+month,1)),f=d.getTime()/DAY,p=predict();
+ const count=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();
+ let h='<span></span>'.repeat((d.getUTCDay()+1)%7);
+ for(let i=0;i<count;i++){const x=f+i;
+  const past=S.starts.some(s=>x>=num(s)&&x<num(s)+S.len);
+  const k=Math.round((x-p.next)/p.c),off=x-(p.next+k*p.c);
+  const soon=k>=0&&off>=0&&off<S.len;
+  h+=`<span class="${past?'p':soon?'n':''} ${x===today()?'t':''}">${i+1}</span>`}
+ return `<h2>${d.toLocaleDateString('ar-EG',{month:'long',year:'numeric',timeZone:'UTC'})}</h2><div class="box cal">${['س','ح','ن','ث','ر','خ','ج'].map(x=>`<small>${x}</small>`).join('')}${h}</div><small>المليان: مسجل. المتقطع: متوقع.</small><div class="chips"><button data-a="prev">الشهر اللي فات</button><button data-a="nxt">الشهر الجاي</button></div>
+ <div class="box"><label>تسجيل بداية بريود بتاريخ</label><input type="date" id="d" max="${iso(new Date())}"><button data-a="add">سجلي التاريخ</button>${[...S.starts].sort().reverse().slice(0,8).map(s=>`<p>${nice(num(s))} <button data-a="del" data-v="${s}">امسحي</button></p>`).join('')}</div>`;
+}
+function log(){
+ const l=S.logs[str(today())]||[];
+ return `<h2>إنتي عاملة إيه النهارده؟</h2><div class="box chips">${['مغص','صداع','وجع ضهر','انتفاخ','حبوب','تعب','مزاج وحش','مزاج حلو','نوم قليل','نزيف خفيف','نزيف تقيل'].map(x=>`<button class="${l.includes(x)?'on':''}" data-a="log" data-v="${x}">${x}</button>`).join('')}</div><div class="box">لو الوجع شديد ومانعك من يومك، أو النزيف بيغرق فوطة كل ساعة، أو دوختي جامد: كلمي دكتورة أو روحي طوارئ على طول.</div>`;
+}
+function setup(){
+ const o=(v,t,c)=>`<option value="${v}" ${c===v?'selected':''}>${t}</option>`;
+ return `<h1>${S.starts.length?'إعداداتي':'خلينا نتعرف'}</h1><div class="box">
+ <label>اسمك</label><input id="name" value="${esc(S.name)}">
+ <label>أول يوم في آخر بريود</label><input type="date" id="s1" max="${iso(new Date())}">
+ <label>أول يوم في اللي قبلها (لو فاكرة)</label><input type="date" id="s2" max="${iso(new Date())}">
+ <label>واللي قبل دي</label><input type="date" id="s3" max="${iso(new Date())}">
+ <label>عادةً بتقعد كام يوم؟</label><input type="number" id="len" min="1" max="14" value="${S.len}">
+ <label>من أول بريود للي بعدها كام يوم تقريباً؟</label><input type="number" id="usual" min="15" max="90" value="${S.usual}">
+ <label>مواعيدك منتظمة؟</label><select id="reg">${o('yes','أيوه',S.reg)}${o('no','لأ أو مش عارفة',S.reg)}</select>
+ <label>فيه حاجة من دي؟</label>${['أدوية هرمونات','تكيس أو غدة','توتر أو تغير وزن كبير'].map(x=>`<label><input type="checkbox" style="width:auto" value="${x}" ${S.cond.includes(x)?'checked':''}> ${x}</label>`).join('')}
+ <label>رقم سري (اختياري)</label><input id="pin" type="password" inputmode="numeric" value="${esc(S.pin)}">
+ <button class="go" data-a="setup">احفظي</button></div>`;
+}
+function render(){
+ let h;
+ if(S.pin&&!open)h='<h1>ملوكتي 👑</h1><input id="code" type="password" inputmode="numeric" placeholder="الرقم السري"><button class="go" data-a="unlock">افتحي</button>';
+ else if(!S.starts.length)h=setup();
+ else h={home,cal,log,setup,love}[tab]()+`<nav>${[['home','الرئيسية'],['cal','النتيجة'],['log','يومي'],['love','رسايلي'],['setup','إعداداتي']].map(x=>`<button class="${tab===x[0]?'on':''}" data-a="tab" data-v="${x[0]}">${x[1]}</button>`).join('')}</nav>`;
+ $('app').innerHTML=(msg?`<div class="box">${msg}</div>`:'')+h;msg='';
+}
+function add(v){if(v&&num(v)<=today()&&!S.starts.some(s=>Math.abs(num(s)-num(v))<15)){S.starts.push(v);return true}return false}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const a=b.dataset.a,v=b.dataset.v;
+ if(a==='tab')tab=v;
+ if(a==='prev')month--;
+ if(a==='nxt')month++;
+ if(a==='unlock'){open=$('code').value===S.pin;if(!open)msg='الرقم غلط'}
+ if(a==='start'||a==='add'){const ok=add(a==='start'?str(today()):$('d').value);msg=ok?'اتسجلت':'التاريخ فاضي أو قريب من تاريخ متسجل';save()}
+ if(a==='del'){S.starts=S.starts.filter(s=>s!==v);save()}
+ if(a==='log'){const k=str(today()),l=S.logs[k]||[];S.logs[k]=l.includes(v)?l.filter(x=>x!==v):[...l,v];save()}
+ if(a==='setup'){
+  S.name=$('name').value;S.len=+$('len').value||5;S.usual=Math.min(90,Math.max(15,+$('usual').value||28));S.reg=$('reg').value;S.pin=$('pin').value;
+  S.cond=[...document.querySelectorAll('[type=checkbox]:checked')].map(x=>x.value);
+  ['s1','s2','s3'].forEach(i=>add($(i).value));
+  open=true;tab='home';if(!S.starts.length)msg='اكتبي تاريخ آخر بريود الأول';save()}
+ render();
+});
+let letter='',breath=false;
+const OPEN={'وحشتك':'وأنا كمان وحشتيني أوي. غمضي عينك وافتكري أحلى يوم لينا، وأنا راجعلك.','تعبانة':'سلامتك يا قلبي. اشربي حاجة دافية وارتاحي، ولو الوجع زاد قولي لحد في البيت.','زعلانة':'حقك تزعلي. خدي نفس، واكتبي اللي مضايقك واحكيهولي أول ما أكلمك.','مش عارفة تنامي':'سيبي الموبايل بعد الرسالة دي، وخدي نفس براحة. تصبحي على خير يا حبيبتي.'};
+function love(){return `<h2>افتحي لما تكوني...</h2><div class="chips">${Object.keys(OPEN).map(k=>`<button data-a="open" data-v="${k}">💌 ${k}</button>`).join('')}</div>${letter?`<div class="box">${OPEN[letter][S.turn[letter]%OPEN[letter].length]}<br><small>دوسي تاني على نفس الزرار لرسالة غيرها</small></div>`:''}<div class="box"><h2>دقيقة هدوء</h2>${breath?'<div class="br"></div><center>الدايرة بتكبر: شهيق. بتصغر: زفير.</center>':''}<button data-a="breath">${breath?'وقفي':'ابدأي تمرين النفس'}</button></div><button class="go" data-a="heart">ابعتي قلب ❤️</button>`}
+const h0=home;home=()=>{const t=today(),w=(S.water||{})[t]||0,l=S.leave?num(S.leave)-t:-1;
+const a=S.starts.map(num).sort((x,y)=>x-y),g=a.slice(1).map((v,i)=>v-a[i]).slice(-6);
+return h0()+`<div class="box"><h2>💧 المية النهارده: ${w} من 8</h2>${'🔵'.repeat(w)}<button data-a="water">شربت كوباية</button></div>
+<div class="box"><h2>🪖 ${l>0?`فاضل ${l} يوم على الأجازة`:l===0?'الأجازة النهارده ❤️':'عداد الأجازة'}</h2><input type="date" id="leave" value="${S.leave||''}"></div>
+${g.length?`<div class="box"><h2>طول آخر دورات (بالأيام)</h2>${g.map(x=>`<div class="bar" style="width:${Math.min(100,x*2.5)}%">${x}</div>`).join('')}</div>`:''}`};
+const s0=setup;setup=()=>s0()+(S.starts.length?`<div class="box"><label>لونك المفضل</label><div class="chips">${[['#c2185b','وردي'],['#8e44ad','بنفسجي'],['#c0392b','أحمر'],['#167d7f','تركواز']].map(c=>`<button data-a="color" data-v="${c[0]}">${c[1]}</button>`).join('')}</div><label>نسخة احتياطية: انسخي النص ده واحفظيه، ولو احتجتي الصقيه هنا</label><textarea id="bk" rows="3">${esc(JSON.stringify(S))}</textarea><button data-a="restore">رجعي النسخة</button></div>`:'');
+const paint=()=>{if(S.color)document.documentElement.style.setProperty('--main',S.color)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+if(a==='open'){letter=v;S.turn=S.turn||{};S.turn[v]=(S.turn[v]??-1)+1}else if(a==='breath')breath=!breath;else if(a==='water'){const t=today();S.water=S.water||{};S.water[t]=Math.min(8,(S.water[t]||0)+1)}
+else if(a==='color')S.color=v;else if(a==='restore'){try{const d=JSON.parse($('bk').value);if(!Array.isArray(d.starts))throw 0;S=Object.assign(S,d)}catch(x){msg='النسخة دي مش مظبوطة'}}
+else if(a!=='heart')return;
+if(a==='heart')for(let i=0;i<12;i++){const h=document.createElement('span');h.className='fly';h.textContent='❤️';h.style.left=Math.random()*90+'%';h.style.animationDelay=i/10+'s';document.body.append(h);setTimeout(()=>h.remove(),3500)}
+save();paint();render()});
+document.addEventListener('change',e=>{if(e.target.id==='leave'){S.leave=e.target.value;save();render()}});
+Object.assign(OPEN,{
+'وحشتك':['وإنتي كمان وحشاني أوي دلوقتي يا ملوكتي. نفسي أكون قاعد جنبك وأسمعك بتحكي عن يومك من أوله لآخره.','لو وحشتك، اعرفي إنك وحشاني أضعاف. بعد الأيام معاكي لحد ما أنزل وأشوفك.','غمضي عينك وافتكري آخر مرة ضحكنا فيها سوا. أنا كمان متبت في اللحظة دي ومستني غيرها.'],
+'تعبانة':['سلامتك يا ملوكتي من أي تعب. ارتاحي ومتضغطيش على نفسك، وهاتي حاجة دافية واتدلعي شوية.','ياريتني جنبك أشيل عنك. لحد ما أرجع خلي بالك من نفسك، ولو الوجع زاد قولي لحد في البيت وروحي لدكتورة.','مش لازم تبقي قوية طول الوقت. نامي شوية، واللي وراكي يستنى.'],
+'زعلانة':['حقك عليا يا ملوكتي لو الدنيا مزعلاكي وأنا مش جنبك. اكتبي كل اللي في قلبك واحكيهولي أول ما نتكلم.','زعلك غالي عليا. خدي نفس، واشربي مية، ومتاخديش قرار وإنتي متضايقة.','مهما حصل أنا في صفك وبسمعك. ولو الزعل تقيل، كلمي حد قريب منك دلوقتي.'],
+'مش عارفة تنامي':['سيبي التفكير لبكرة يا ملوكتي. خدي نفس براحة، وتخيلي إني بقولك تصبحي على خير.','أنا يمكن صاحي في خدمتي وبفكر فيكي. نامي وارتاحي عشان أطمن.','اقفلي الموبايل بعد الرسالة دي، وخلي آخر حاجة في بالك إنك محبوبة أوي.']});
+const h1=home;home=()=>{const p=predict(),a=S.starts.map(num).sort((x,y)=>x-y),g=a.slice(1).map((v,i)=>v-a[i]).filter(x=>x>=15&&x<=90).slice(-6);
+return h1()+`<div class="box"><h2>🧮 الحسبة</h2>${g.length?`أطوال دوراتك: ${g.join('، ')}<br>متوسط بيدي وزن أكبر للأحدث = ${p.c} يوم`:`طول الدورة اللي كتبتيه = ${p.c} يوم`}<br>${nice(p.last)} + ${p.c} يوم = <b>${nice(p.next)}</b><br><small>ده أقرب يوم متوقع، وممكن يقدم أو يأخر ${p.w} أيام.</small></div>`};
+const INFO={
+'مغص':['الرحم بينقبض عشان ينزل بطانته.','كمادة دافية ومشي خفيف. لو احتجتي مسكن اسألي صيدلي. ولو الوجع مانعك من يومك اكشفي.'],
+'صداع':['ممكن من تغير الهرمونات أو قلة النوم والمية.','اشربي مية وكلي وارتاحي. لو مفاجئ وشديد جداً روحي طوارئ.'],
+'وجع ضهر':['انقباضات الرحم ممكن تسمّع في الضهر.','دفا وتمديد خفيف. لو مستمر بعد البريود اكشفي.'],
+'انتفاخ':['الهرمونات بتخلي الجسم يحبس مية.','قللي الملح واتحركي شوية.'],
+'حبوب':['الهرمونات بتزود دهون البشرة.','غسول لطيف ومتعصريهاش. لو كتير أوي اكشفي جلدية.'],
+'تعب':['تغير الهرمونات والنوم، وأحياناً أنيميا.','نامي كويس وكلي أكل فيه حديد. لو التعب مستمر اعملي صورة دم.'],
+'مزاج وحش':['الهرمونات ممكن تأثر على المزاج قبل البريود.','احكي لحد بتحبيه واتمشي شوية. لو الضيقة شديدة أو مستمرة كلمي متخصص.'],
+'مزاج حلو':['يوم حلو يا ملوكتي.','اعملي حاجة بتحبيها.'],
+'نوم قليل':['الوجع والتوتر والهرمونات ممكن يقلقوا النوم.','سيبي الموبايل بدري وقللي الشاي والقهوة بالليل.'],
+'نزيف خفيف':['ممكن يكون أول أو آخر البريود.','لو في غير ميعاده واتكرر، أو فيه احتمال حمل، اكشفي.'],
+'نزيف تقيل':['ممكن يكون من هرمونات أو سبب يحتاج فحص.','لو بيغرق فوطة كل ساعة لساعتين، أو معاه دوخة أو إغماء، روحي طوارئ حالاً.']};
+const g0=log;log=()=>g0()+(S.logs[str(today())]||[]).map(k=>INFO[k]?`<div class="box"><h2>${k}</h2><b>ليه؟</b> ${INFO[k][0]}<br><b>تعملي إيه؟</b> ${INFO[k][1]}</div>`:'').join('');
+let sure=false;const s1=setup;setup=()=>s1()+`<button data-a="wipe">${sure?'دوسي تاني للتأكيد: كله هيتمسح':'امسحي كل البيانات'}</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a="wipe"]');if(!b)return;if(sure){try{localStorage.removeItem(KEY)}catch(x){}location.reload()}else{sure=true;render()}});
+paint();render();
+</script>
+</body>
+</html>
